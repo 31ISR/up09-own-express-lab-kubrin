@@ -1,0 +1,54 @@
+const express = require('express');
+const auth = require("./middleware")
+const db = require("./db")
+const bcr = require("bcryptjs")
+const SECRET = "dfgdgf"
+const jwt = require("jsonwebtoken")
+const posts = express.Router();
+
+posts.post('/', auth, (req, res) => {
+    try {
+        const { title, description } = req.body;
+        const userId = req.user.id;
+
+        const stmt = db.prepare(`INSERT INTO Posts(title,description,createdBy) VALUES(?,?,?)`).run(title, description,userId);
+        const newPost = db.prepare(`SELECT * FROM Posts WHERE id = ?`).get(stmt.lastInsertRowid)
+        res.status(201).json(newPost);
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ error: "Somethin went wrong" })
+    }
+})
+posts.get('/', auth, (req, res) => {
+    try {
+        const userId = req.user.id;
+        const stmt = db.prepare(`SELECT * FROM Posts WHERE createdBy = ?`).all(userId)
+        res.status(201).json(stmt);
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ error: "Somethin went wrong" });
+    }
+    })
+
+posts.delete('/', auth, (req, res) => {
+    try {
+        const userId = req.user.id;
+        const postid = req.params.id
+        const deleteUser = db.prepare("DELETE FROM Posts WHERE id = ? AND createdBy = ?").run(postid,userId);
+        res.status(200).json({ success: true });
+    } catch (error) {
+        console.error(error)
+        res.status(500).json({ error: "Somethin went wrong" })
+    }
+})
+posts.put('/:id', auth, (req, res) => {
+    try {
+        const { title, description } = req.body;
+        const query = db.prepare(`UPDATE Posts SET title = COALESCE(?, title), description = COALESCE(?, description) WHERE id = ? AND createdBy = ?`).run(title, description, req.params.id, req.user.id);
+        const updatePost = db.prepare(`SELECT * FROM Posts WHERE id = ?`).get(req.params.id)
+        res.json(updatePost);
+    } catch (error) {
+        res.status(500).json({ error: "Something went wrong" });
+    }
+})
+module.exports = posts

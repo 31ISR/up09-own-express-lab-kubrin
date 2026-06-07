@@ -1,0 +1,19 @@
+info:
+  name: deletecomment
+  type: http
+  seq: 12
+
+http:
+  method: DELETE
+  url: "{{a}}/api/comment/:id"
+  params:
+    - name: id
+      value: "2"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

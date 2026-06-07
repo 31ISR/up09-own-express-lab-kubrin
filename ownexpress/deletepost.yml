@@ -1,0 +1,19 @@
+info:
+  name: deletepost
+  type: http
+  seq: 2
+
+http:
+  method: DELETE
+  url: "{{a}}/api/posts/:id"
+  params:
+    - name: id
+      value: "1"
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
