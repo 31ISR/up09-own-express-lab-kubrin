@@ -1,0 +1,25 @@
+info:
+  name: updatePost
+  type: http
+  seq: 9
+
+http:
+  method: PUT
+  url: "{{a}}/api/posts/:id"
+  params:
+    - name: id
+      value: "2"
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "title":"Новый загаловок"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,22 @@
+info:
+  name: loginuser
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{a}}/api/auth/login"
+  body:
+    type: json
+    data: |-
+      {
+      "email":"bogdan2@gmail.com",
+      "password":"qwerty123"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

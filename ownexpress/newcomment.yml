@@ -1,0 +1,22 @@
+info:
+  name: newcomment
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: "{{a}}/api/comment"
+  body:
+    type: json
+    data: |-
+      {
+      "text":"Очень хороший обзор на кроссовки samba",
+      "PostsId": 9
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,15 @@
+info:
+  name: allpost
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{a}}/api/posts"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

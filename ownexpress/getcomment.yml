@@ -1,0 +1,15 @@
+info:
+  name: getcomment
+  type: http
+  seq: 11
+
+http:
+  method: GET
+  url: "{{a}}/api/comment"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

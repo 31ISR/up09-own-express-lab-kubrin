@@ -1,0 +1,22 @@
+info:
+  name: newPost
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{a}}/api/posts"
+  body:
+    type: json
+    data: |-
+      {
+        "title":"Кроссовки samba",
+        "description":"Супер новые круты кроссовки от адидаc samba "
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

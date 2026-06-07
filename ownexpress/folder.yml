@@ -1,0 +1,12 @@
+info:
+  name: ownexpress
+  type: folder
+  seq: 1
+
+request:
+  headers:
+    - name: Authorization
+      value: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwidXNlcm5hbWUiOiJhZG1pbjQiLCJlbWFpbCI6ImFkbWluNEBnbWFpbC5jb20iLCJyb2xlIjoiYWRtaW4iLCJjcmVhdGVkQXQiOiIyMDI2LTA2LTA3IDE2OjI3OjUzIiwiaWF0IjoxNzgwODQ5NzQ2LCJleHAiOjE3ODA5MzYxNDZ9.DqB8I6J_3GA1SHF4BUrCRIy7ht4SZY5V_ALh06xc2AU
+  variables:
+    - name: a
+      value: https://sturdy-palm-tree-4jv9jrqjg9gp3g6v-3001.app.github.dev
